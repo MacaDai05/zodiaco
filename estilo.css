@@ -1,0 +1,276 @@
+/* ==========================================================================
+   1. IMPORTACIÓN DE TIPOGRAFÍA (GOOGLE FONTS)
+   ========================================================================== */
+/* @import descarga la fuente 'Roboto Condensed' desde los servidores de Google
+   para que cualquier usuario pueda verla, aunque no la tenga instalada en su PC. */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,300;0,400;0,700;1,400&display=swap');
+
+
+/* ==========================================================================
+   2. VARIABLES DE COLOR (PALETA PERSONALIZADA)
+   ========================================================================== */
+/* :root representa la raíz del documento (la etiqueta <html>). 
+   Aquí guardamos nuestros colores en variables (--nombre) para reutilizarlos
+   fácilmente y cambiar todo el diseño desde un solo lugar si queremos. */
+:root {
+    --fondo-claro: #eff6ff;      /* Azul muy suave para el fondo general */
+    --azul-marino: #1e3a8a;      /* Color principal para encabezados y estructura */
+    --azul-oscuro: #172554;      /* Tono más profundo para contrastes o hover */
+    --dorado: #f59e0b;           /* Color de acento para destacar detalles */
+    --dorado-suave: #fef3c7;     /* Dorado muy claro para fondos sutiles */
+    --blanco: #ffffff;           /* Blanco puro para el fondo de las tarjetas */
+    --texto-principal: #1e293b;  /* Gris azulado oscuro (cansa menos la vista que el negro puro) */
+}
+
+
+/* ==========================================================================
+   3. REINICIO BÁSICO Y ESTILOS GENERALES (BODY)
+   ========================================================================== */
+/* El selector universal (*) selecciona TODAS las etiquetas de la página. */
+* {
+    /* box-sizing: border-box hace que el padding y el borde se incluyan dentro 
+       del ancho total de una caja, evitando que los elementos se desborden. */
+    box-sizing: border-box;
+    margin: 0;  /* Elimina los márgenes exteriores por defecto del navegador */
+    padding: 0; /* Elimina los rellenos interiores por defecto del navegador */
+}
+
+body {
+    /* font-family define el tipo de letra de toda la página. */
+    font-family: 'Roboto Condensed', sans-serif;
+    /* background-color pinta el fondo de toda la pantalla usando nuestra variable. */
+    background-color: var(--fondo-claro);
+    /* color define el color del texto por defecto. */
+    color: var(--texto-principal);
+    /* line-height controla el espacio vertical entre líneas de texto (interlineado) 
+       para mejorar la lectura. */
+    line-height: 1.6;
+}
+
+
+/* ==========================================================================
+   4. ENCABEZADO (HEADER) Y SUBTÍTULO INICIAL
+   ========================================================================== */
+/* Selecciona tu encabezado (usa header o la clase .hero que tengas en tu HTML) */
+header {
+  /* 1. Ruta de tu imagen + capa oscura suave para que el título se lea bien */
+  background-image: linear-gradient(rgba(10, 14, 30, 0.55), rgba(10, 14, 30, 0.7)),
+                    url("rueda.jpg");
+
+  /* 2. Ajuste para que cubra todo el ancho y quede centrada */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* 3. Color del texto y espacio interior para que luzca el fondo */
+  color: #ffffff;
+  text-align: center;
+  padding: 5rem 1.5rem;
+}
+
+header h1 {
+    /* font-size controla el tamaño de la letra (2.8 veces el tamaño base). */
+    font-size: 2.8rem;
+    /* text-transform convierte todo el texto a MAYÚSCULAS automáticamente. */
+    text-transform: uppercase;
+    /* letter-spacing separa un poco las letras entre sí para darle elegancia. */
+    letter-spacing: 2px;
+}
+
+/* Este selector apunta al párrafo (<p>) que está inmediatamente después del <header> */
+header + p {
+    text-align: center;
+    background-color: var(--azul-oscuro);
+    color: var(--dorado-suave);
+    padding: 0.75rem 1rem;
+    font-size: 1.15rem;
+    font-style: italic; /* Pone el texto en cursiva */
+}
+
+
+/* ==========================================================================
+   5. MENÚ DE NAVEGACIÓN HORIZONTAL (NAV)
+   ========================================================================== */
+nav {
+    background-color: var(--blanco);
+    /* box-shadow agrega una sombra sutil debajo de la barra de navegación. */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    padding: 0.8rem 1rem;
+}
+
+nav ul {
+    /* list-style: none quita los puntos (viñetas) de la lista <ul>. */
+    list-style: none;
+    /* display: flex convierte la lista en un contenedor flexible, poniendo
+       los elementos <li> uno al lado del otro (en fila horizontal). */
+    display: flex;
+    /* justify-content: center centra los enlaces horizontalmente. */
+    justify-content: center;
+    /* flex-wrap: wrap permite que los enlaces bajen de línea si no caben en pantallas chicas. */
+    flex-wrap: wrap;
+    /* gap crea una separación uniforme entre cada elemento de la lista. */
+    gap: 1.5rem;
+}
+
+nav a {
+    /* text-decoration: none quita el subrayado clásico de los enlaces. */
+    text-decoration: none;
+    color: var(--azul-marino);
+    font-weight: 700; /* Texto en negrita */
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    padding: 0.5rem 1.2rem;
+    /* border-radius redondea las esquinas del enlace. */
+    border-radius: 6px;
+    border: 2px solid transparent; /* Borde invisible para evitar saltos al pasar el mouse */
+    /* transition hace que cualquier cambio de color o fondo dure 0.3 segundos (efecto suave). */
+    transition: all 0.3s ease;
+}
+
+/* :hover se activa cuando el usuario pasa el cursor (mouse) por encima del enlace */
+nav a:hover {
+    background-color: var(--azul-marino);
+    color: var(--dorado);
+    border-color: var(--dorado);
+    /* transform: translateY(-2px) eleva ligeramente el botón 2 píxeles hacia arriba. */
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================================================
+   6. CONTENEDOR PRINCIPAL (MAIN) Y CLASE .CONTENEDOR
+   ========================================================================== */
+main, .contenedor {
+    /* max-width limita el ancho máximo para que en monitores grandes el texto
+       no se estire demasiado y sea cómodo de leer. */
+    max-width: 1100px;
+    /* margin: 2rem auto aplica 2rem arriba/abajo y 'auto' a izquierda/derecha,
+       lo cual centra el bloque automáticamente en la pantalla. */
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* Títulos de sección (h2) */
+section h2, aside h2 {
+    color: var(--azul-marino);
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--dorado);
+    display: inline-block; /* Hace que la línea dorada mida lo mismo que el texto */
+}
+
+
+/* ==========================================================================
+   7. DISEÑO DE TARJETAS LIMPIAS (<ARTICLE>, <ASIDE> Y .TARJETA)
+   ========================================================================== */
+/* Aplicamos el estilo de tarjeta a <article>, <aside> y a tu clase .tarjeta */
+article, aside, .tarjeta {
+    background-color: var(--blanco);
+    /* border-radius redondea las 4 esquinas de la tarjeta. */
+    border-radius: 12px;
+    /* padding da aire interior para que el texto no toque los bordes de la tarjeta. */
+    padding: 2rem;
+    /* margin-bottom separa una tarjeta de la siguiente hacia abajo. */
+    margin-bottom: 2rem;
+    /* box-shadow: eje-X eje-Y desenfoque color -> crea una sombra suave y moderna. */
+    box-shadow: 0 4px 15px rgba(30, 58, 138, 0.08);
+    /* border-left añade un detalle decorativo dorado en el costado izquierdo. */
+    border-left: 6px solid var(--dorado);
+}
+
+/* Subtítulos dentro de las tarjetas (Nombres de signos y elementos) */
+article h3, aside h3, .tarjeta h3 {
+    color: var(--azul-marino);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    margin-top: 1.5rem;    /* Espacio arriba para separar del párrafo anterior */
+    margin-bottom: 0.4rem; /* Pequeño espacio abajo antes de su descripción */
+    display: flex;
+    align-items: center;
+}
+
+/* Truco visual: agrega un pequeño diamante dorado antes de cada título h3 */
+article h3::before, aside h3::before {
+    content: "✦ ";
+    color: var(--dorado);
+    margin-right: 0.5rem;
+    font-size: 1.2rem;
+}
+
+/* Quitamos el margen superior al primer h3 de la tarjeta para que no quede muy abajo */
+article h3:first-of-type, aside h3:first-of-type {
+    margin-top: 0;
+}
+
+/* Párrafos dentro de las tarjetas */
+article p, aside p, .tarjeta p {
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+    color: var(--texto-principal);
+}
+
+/* Estilo especial para el bloque <aside> de curiosidades musicales */
+aside {
+    background-color: #f8fafc; /* Un tono ligeramente distinto para diferenciarlo */
+    border-left-color: var(--azul-marino);
+}
+
+
+/* ==========================================================================
+   8. PIE DE PÁGINA (FOOTER)
+   ========================================================================== */
+footer {
+    background-color: var(--azul-marino);
+    color: var(--blanco);
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+    border-top: 4px solid var(--dorado);
+}
+
+footer p {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+footer h2 {
+    font-size: 1.1rem;
+    color: var(--dorado);
+    font-weight: 400;
+}
+
+
+/* ==========================================================================
+   9. DISEÑO ADAPTABLE / RESPONSIVE (CELULARES Y TABLETS)
+   ========================================================================== */
+/* @media (max-width: 768px) aplica estas reglas SOLO cuando el ancho de la 
+   pantalla es de 768 píxeles o menos (tablets pequeñas y teléfonos celulares). */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem; /* Reducimos el título principal para que no se corte */
+    }
+
+    main, .contenedor {
+        margin: 1rem auto;
+        padding: 0 1rem; /* Menos margen lateral para aprovechar la pantalla */
+    }
+
+    article, aside, .tarjeta {
+        padding: 1.25rem; /* Tarjetas más compactas en pantallas chicas */
+    }
+
+    nav ul {
+        /* flex-direction: column apila los enlaces uno debajo del otro en celulares
+           si llegaras a agregar más opciones al menú en el futuro. */
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    nav a {
+        display: block; /* Hace que el botón ocupe todo el ancho disponible */
+        width: 100%;
+        text-align: center;
+    }
+}
